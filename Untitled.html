@@ -1,0 +1,598 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-TW"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Seoul Trip Planner&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/vue@3/dist/vue.global.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Noto Sans TC', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #E8F0F8; /* 延伸 Banner 的韓系天空藍底色 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* 隱藏滾動條但保持滾動功能 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-ms-overflow-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scrollbar-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="flex justify-center min-h-screen"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app" class="w-full max-w-md bg-[#F4F7FA] min-h-screen shadow-2xl relative flex flex-col pb-20 overflow-x-hidden"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative w-full h-[250px] bg-cover bg-center" style="background-image: url('IMG_1013.jpeg');"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute inset-0 bg-black/10"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute bottom-10 right-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg flex space-x-5 z-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="currentTab = 'schedule'" :class="currentTab === 'schedule' ? 'text-blue-600 scale-110' : 'text-gray-500'" class="transition-all flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-map-location-dot text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="currentTab = 'info'" :class="currentTab === 'info' ? 'text-blue-600 scale-110' : 'text-gray-500'" class="transition-all flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-circle-info text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="currentTab = 'shopping'" :class="currentTab === 'shopping' ? 'text-blue-600 scale-110' : 'text-gray-500'" class="transition-all flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-basket-shopping text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="currentTab = 'expenses'" :class="currentTab === 'expenses' ? 'text-blue-600 scale-110' : 'text-gray-500'" class="transition-all flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-wallet text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative -mt-8 bg-[#F4F7FA] rounded-t-[32px] pt-6 px-4 flex-1 z-10 shadow-[0_-8px_20px_rgba(0,0,0,0.05)]"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div v-if="currentTab === 'schedule'" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex space-x-3 overflow-x-auto no-scrollbar py-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button v-for="(day, index) in days" :key="index"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>@click="selectedDay = index"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>:class="selectedDay === index ? 'bg-blue-500 text-white shadow-md shadow-blue-200' : 'bg-white text-gray-700'"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="flex flex-col items-center min-w-[65px] py-2 rounded-2xl transition-all border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xs font-bold uppercase" :class="selectedDay === index ? 'text-blue-100' : 'text-gray-400'"&gt;{{ day.weekday }}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-lg font-bold mt-0.5"&gt;{{ day.date }}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-gradient-to-r from-blue-400 to-indigo-400 text-white rounded-2xl p-4 flex items-center justify-between shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-cloud-sun text-3xl animate-pulse"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="font-bold text-sm"&gt;首爾 今日天氣&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-xs text-blue-100"&gt;體感溫度: 18°C&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-2xl font-bold"&gt;20°C&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs text-blue-100"&gt;多雲時晴&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-3 mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div v-for="(item, idx) in filteredItems" :key="item.id" class="relative"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div v-if="idx &gt; 0" class="flex items-center space-x-2 my-2 ml-8 text-xs text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="border-l-2 border-dashed border-gray-300 h-6 mr-1"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="bg-gray-200/70 px-2 py-0.5 rounded-full flex items-center space-x-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i :class="getTransIcon(item.transMode)"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;{{ item.transTime }} 分鐘&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div v-if="item.category === '航班'" class="bg-gradient-to-br from-indigo-900 to-slate-800 text-white rounded-2xl p-4 shadow-sm relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="absolute -right-6 -bottom-6 opacity-10 text-8xl"&gt;&lt;i class="fa-solid fa-plane"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center border-b border-white/20 pb-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="bg-blue-500 text-xs px-2 py-0.5 rounded-md font-bold"&gt;航班資訊&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xs text-gray-300 font-mono"&gt;{{ item.flightNo }}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-2xl font-bold"&gt;{{ item.depAir }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-xs text-gray-300"&gt;{{ item.depTime }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex-1 flex flex-col items-center px-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] text-gray-400 font-mono"&gt;{{ item.duration }}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="w-full border-t border-dashed border-gray-500 my-1 relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;i class="fa-solid fa-plane text-xs absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-blue-400"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-2xl font-bold"&gt;{{ item.arrAir }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-xs text-gray-300"&gt;{{ item.arrTime }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="mt-3 pt-2 border-t border-white/10 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button @click="openEditModal(item)" class="text-xs text-gray-400 hover:text-white"&gt;&lt;i class="fa-solid fa-pen"&gt;&lt;/i&gt; 編輯&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;a :href="'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(item.name)" target="_blank" class="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-xl text-xs flex items-center space-x-1 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa-solid fa-location-arrow text-[10px]"&gt;&lt;/i&gt; &lt;span&gt;導航&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div v-else class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-start space-x-3 transition-all hover:shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex flex-col items-center space-y-2 pt-1 text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button class="cursor-grab active:cursor-grabbing px-1 text-gray-300 hover:text-gray-500" @click="moveItem(idx, -1)"&gt;&lt;i class="fa-solid fa-chevron-up text-xs"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="w-8 h-8 rounded-xl flex items-center justify-center text-sm" :class="getCategoryBg(item.category)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i :class="getCategoryIcon(item.category)"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button class="cursor-grab active:cursor-grabbing px-1 text-gray-300 hover:text-gray-500" @click="moveItem(idx, 1)"&gt;&lt;i class="fa-solid fa-chevron-down text-xs"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="font-bold text-gray-800 text-base"&gt;{{ item.name }}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] px-2 py-0.5 rounded-full font-medium" :class="getCategoryBg(item.category)"&gt;{{ item.category }}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-xs text-gray-500 space-y-0.5 mt-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p v-if="item.time"&gt;&lt;i class="fa-regular fa-clock w-4"&gt;&lt;/i&gt;{{ item.time }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p v-if="item.ticket"&gt;&lt;i class="fa-solid fa-ticket w-4"&gt;&lt;/i&gt;門票: {{ item.ticket }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p v-if="item.note" class="text-gray-600 bg-gray-50 p-1.5 rounded-lg mt-1 text-[11px]"&gt;&lt;i class="fa-regular fa-comment-dots mr-1"&gt;&lt;/i&gt;{{ item.note }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="mt-3 pt-2 border-t border-gray-50 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button @click="openEditModal(item)" class="text-xs text-gray-400 hover:text-blue-500"&gt;&lt;i class="fa-solid fa-ellipsis"&gt;&lt;/i&gt; 編輯&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;a :href="'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(item.name)" target="_blank" class="bg-blue-50 hover:bg-blue-100 text-blue-600 px-3 py-1 rounded-xl text-xs font-bold flex items-center space-x-1 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;i class="fa-solid fa-location-arrow text-[10px]"&gt;&lt;/i&gt; &lt;span&gt;導航&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="openAddModal('schedule')" class="fixed bottom-6 right-6 w-14 h-14 bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg shadow-blue-300 hover:scale-105 active:scale-95 transition-all z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-plus text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div v-if="currentTab === 'info'" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-gray-800 mb-3 flex items-center"&gt;&lt;i class="fa-solid fa-calculator text-blue-500 mr-2"&gt;&lt;/i&gt;即時匯率換算 (KRW ➔ TWD)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-2 bg-gray-50 p-2.5 rounded-xl border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-sm font-bold text-gray-500 w-12"&gt;韓元&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" v-model="exchange.krw" @input="calcCurrency('krw')" class="bg-transparent w-full focus:outline-none font-bold text-gray-800 text-right" placeholder="請輸入金額"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs font-bold text-gray-400"&gt;₩&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-2 bg-gray-50 p-2.5 rounded-xl border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-sm font-bold text-gray-500 w-12"&gt;台幣&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" v-model="exchange.twd" @input="calcCurrency('twd')" class="bg-transparent w-full focus:outline-none font-bold text-gray-800 text-right" placeholder="請輸入金額"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs font-bold text-gray-400"&gt;$&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-[10px] text-gray-400 text-right font-mono"&gt;概略匯率計算基準：1 TWD ≈ 42 KRW&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"&gt;住宿資訊&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-slate-50 p-3 rounded-xl flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="font-bold text-sm text-gray-800"&gt;首爾弘大 L7 飯店&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-xs text-gray-500 mt-0.5"&gt;02-2289-1111&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=L7+Hongdae" target="_blank" class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-500"&gt;&lt;i class="fa-solid fa-location-dot"&gt;&lt;/i&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"&gt;租車資訊&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-slate-50 p-3 rounded-xl flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="font-bold text-sm text-gray-800"&gt;Lotte Rent-a-Car (仁川機場)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-xs text-gray-500 mt-0.5"&gt;預約號碼: KR98237492&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Rent-a-Car+Incheon+Airport" target="_blank" class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-500"&gt;&lt;i class="fa-solid fa-car"&gt;&lt;/i&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"&gt;緊急求助與醫療&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;a href="tel:112" class="bg-red-50 p-3 rounded-xl flex items-center space-x-2 text-red-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-shield-halved"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xs font-bold"&gt;警察局 (112)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;a href="tel:119" class="bg-orange-50 p-3 rounded-xl flex items-center space-x-2 text-orange-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-truck-medical"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xs font-bold"&gt;救護車 (119)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div v-if="currentTab === 'shopping'" class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="font-bold text-gray-800 text-lg mb-1"&gt;旅行採買清單&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div v-for="shop in shoppingList" :key="shop.id" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="h-32 bg-gray-100 relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img :src="shop.image || 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400'" class="w-full h-full object-cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button @click="deleteShoppingItem(shop.id)" class="absolute top-2 right-2 w-6 h-6 bg-black/40 text-white rounded-full text-xs flex items-center justify-center backdrop-blur-sm"&gt;&lt;i class="fa-solid fa-xmark"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="p-3 flex-1 flex flex-col justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="font-bold text-sm text-gray-800 line-clamp-2"&gt;{{ shop.name }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center justify-between mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xs px-2 py-0.5 rounded-md" :class="shop.checked ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-500'"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{{ shop.checked ? '已購入' : '未購買' }}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" v-model="shop.checked" class="w-4 h-4 rounded text-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="openAddModal('shopping')" class="fixed bottom-6 right-6 w-14 h-14 bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg shadow-blue-300 hover:scale-105 active:scale-95 transition-all z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-plus text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div v-if="currentTab === 'expenses'" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-gradient-to-br from-slate-800 to-slate-950 text-white rounded-2xl p-5 shadow-md relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-5 text-9xl font-bold"&gt;₩&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-slate-400 font-bold tracking-wider uppercase"&gt;TOTAL EXPENSES (總計)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-3xl font-extrabold mt-1 text-yellow-400"&gt;₩ {{ formatMoney(totalExpensesKrw) }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-sm text-slate-300 mt-1"&gt;≈ TWD ${{ formatMoney(Math.round(totalExpensesKrw / 42)) }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div v-for="exp in expensesList" :key="exp.id" class="bg-white rounded-xl p-3 shadow-sm border border-gray-50 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold" :class="getExpenseClass(exp.category)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{{ exp.category }}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="font-bold text-sm text-gray-800"&gt;{{ exp.name }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-[10px] text-gray-400 mt-0.5"&gt;{{ exp.date }} · {{ exp.payment }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-right flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="font-bold text-sm text-gray-800"&gt;₩{{ formatMoney(exp.amount) }}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-[10px] text-gray-400"&gt;≈ ${ { Math.round(exp.amount / 42) } }&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button @click="deleteExpenseItem(exp.id)" class="text-gray-300 hover:text-red-500 pl-1"&gt;&lt;i class="fa-regular fa-trash-can text-xs"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="openAddModal('expenses')" class="fixed bottom-6 right-6 w-14 h-14 bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg shadow-blue-300 hover:scale-105 active:scale-95 transition-all z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-plus text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div v-if="modal.show" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white w-full max-w-md rounded-t-[28px] p-5 space-y-4 max-h-[90vh] overflow-y-auto animate-slide-up"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center border-b pb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-gray-800 text-lg"&gt;{{ modal.isEdit ? '編輯資料' : '新增項目' }}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button @click="modal.show = false" class="text-gray-400 hover:text-gray-600"&gt;&lt;i class="fa-solid fa-xmark text-lg"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div v-if="modal.type === 'schedule'" class="space-y-3 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;分類&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select v-model="form.schedule.category" class="w-full bg-gray-50 border p-2 rounded-xl focus:outline-none focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;景點&lt;/option&gt;&lt;option&gt;住宿&lt;/option&gt;&lt;option&gt;美食&lt;/option&gt;&lt;option&gt;購物&lt;/option&gt;&lt;option&gt;航班&lt;/option&gt;&lt;option&gt;其他&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;名稱 / 標題&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" v-model="form.schedule.name" class="w-full bg-gray-50 border p-2 rounded-xl focus:outline-none focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div v-if="form.schedule.category === '航班'" class="grid grid-cols-2 gap-2 bg-blue-50/50 p-3 rounded-xl border border-blue-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-[11px] font-bold text-blue-600 mb-0.5"&gt;航班編號&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" v-model="form.schedule.flightNo" placeholder="如: BR170" class="w-full bg-white border p-1.5 rounded-lg text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-[11px] font-bold text-blue-600 mb-0.5"&gt;出發機場&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" v-model="form.schedule.depAir" placeholder="TPE" class="w-full bg-white border p-1.5 rounded-lg text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-[11px] font-bold text-blue-600 mb-0.5"&gt;抵達機場&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" v-model="form.schedule.arrAir" placeholder="ICN" class="w-full bg-white border p-1.5 rounded-lg text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-[11px] font-bold text-blue-600 mb-0.5"&gt;起飛時間&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" v-model="form.schedule.depTime" placeholder="07:15" class="w-full bg-white border p-1.5 rounded-lg text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-[11px] font-bold text-blue-600 mb-0.5"&gt;抵達時間&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" v-model="form.schedule.arrTime" placeholder="10:45" class="w-full bg-white border p-1.5 rounded-lg text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div v-if="form.schedule.category !== '航班'" class="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;營業時間 / 時間&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" v-model="form.schedule.time" class="w-full bg-gray-50 border p-2 rounded-xl focus:outline-none focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;門票資訊 (選填)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" v-model="form.schedule.ticket" class="w-full bg-gray-50 border p-2 rounded-xl focus:outline-none focus:border-blue-500" :disabled="form.schedule.category !== '景點'"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-2 gap-2 border-t pt-2 mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;前來此處交通方式&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select v-model="form.schedule.transMode" class="w-full bg-gray-50 border p-2 rounded-xl focus:outline-none focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="walk"&gt;步行 🚶&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="car"&gt;自駕開車 🚗&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="transit"&gt;大眾運輸 🚌&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;估計交通時間 (分鐘)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" v-model="form.schedule.transTime" class="w-full bg-gray-50 border p-2 rounded-xl focus:outline-none focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;特色 &amp; 備註&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea v-model="form.schedule.note" class="w-full bg-gray-50 border p-2 rounded-xl h-20 focus:outline-none focus:border-blue-500"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div v-if="modal.type === 'shopping'" class="space-y-3 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;商品名稱&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" v-model="form.shopping.name" class="w-full bg-gray-50 border p-2 rounded-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;上傳照片&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="file" @change="handleImageUpload" accept="image/*" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div v-if="form.shopping.image" class="mt-2 h-20 w-20 rounded-xl overflow-hidden border"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img :src="form.shopping.image" class="w-full h-full object-cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div v-if="modal.type === 'expenses'" class="space-y-3 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;類別&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select v-model="form.expenses.category" class="w-full bg-gray-50 border p-2 rounded-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option&gt;交通&lt;/option&gt;&lt;option&gt;飲食&lt;/option&gt;&lt;option&gt;住宿&lt;/option&gt;&lt;option&gt;門票&lt;/option&gt;&lt;option&gt;購物&lt;/option&gt;&lt;option&gt;其他&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;日期&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="date" v-model="form.expenses.date" class="w-full bg-gray-50 border p-2 rounded-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;款項名稱&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" v-model="form.expenses.name" class="w-full bg-gray-50 border p-2 rounded-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;金額 (韓幣 ₩)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" v-model="form.expenses.amount" class="w-full bg-gray-50 border p-2 rounded-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-bold text-gray-500 mb-1"&gt;付款方式&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select v-model="form.expenses.payment" class="w-full bg-gray-50 border p-2 rounded-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option&gt;現金&lt;/option&gt;&lt;option&gt;信用卡&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex space-x-2 pt-2 border-t"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button v-if="modal.isEdit" @click="confirmDelete" class="bg-red-50 text-red-600 hover:bg-red-100 px-4 py-2.5 rounded-xl font-bold transition-all flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-regular fa-trash-can"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button @click="saveForm" class="flex-1 bg-blue-500 text-white hover:bg-blue-600 py-2.5 rounded-xl font-bold transition-all text-center shadow-md shadow-blue-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>確定儲存</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { createApp, ref, computed, onMounted } = Vue;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>createApp({</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setup() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const currentTab = ref('schedule');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const selectedDay = ref(0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 橫向滑動選單的日期庫</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const days = ref([</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ weekday: 'Fri', date: '6' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ weekday: 'Sat', date: '7' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ weekday: 'Sun', date: '8' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ weekday: 'Mon', date: '9' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ weekday: 'Tue', date: '10' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 1. 行程表預設初始假資料 (含第一天航班專屬資料)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const scheduleItems = ref([</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 1, dayIdx: 0, category: '航班', name: '仁川國際機場', flightNo: 'BR170 / 長榮航空', depAir: 'TPE', arrAir: 'ICN', depTime: '07:15', arrTime: '10:45', duration: '2h 30m', transMode: 'walk', transTime: 0, note: '出關後先去 B1 領取租車與 SIM 卡。' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 2, dayIdx: 0, category: '美食', name: '首爾 站前大馬路一隻雞', time: '12:00 - 14:00', transMode: 'transit', transTime: 45, note: '經典必吃，冷冷的天氣最適合吃蒜頭雞湯！' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 3, dayIdx: 0, category: '景點', name: '景福宮', time: '09:00 - 17:00', ticket: '3,000 KRW', transMode: 'walk', transTime: 15, note: '穿韓服可以免費入場喔！記得提早去預約韓服店。' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 4, dayIdx: 1, category: '住宿', name: '首爾弘大 L7 飯店', time: '15:00 Check-in', transMode: 'car', transTime: 30, note: '地理位置極佳，樓下就是弘大商圈。' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 2. 資訊頁匯率數據</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const exchange = ref({ krw: 1000, twd: 24 });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const calcCurrency = (type) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if(type === 'krw') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>exchange.value.twd = Math.round((exchange.value.krw / 42) * 100) / 100;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>exchange.value.krw = Math.round(exchange.value.twd * 42);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 3. 購物清單庫</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const shoppingList = ref([</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 1, name: 'Tamburins 護手霜 (Chamo)', image: 'https://images.unsplash.com/photo-1608248597481-496100c8c836?w=400', checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 2, name: 'Olive Young 補水面膜', image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400', checked: true }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 4. 花費記帳明細</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const expensesList = ref([</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 1, category: '飲食', name: '大馬路一隻雞午餐', date: '2026-03-06', amount: 45000, payment: '現金', remarks: '' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 2, category: '交通', name: '仁川機場T-money儲值', date: '2026-03-06', amount: 10000, payment: '現金', remarks: '' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 3, category: '購物', name: '弘大衣服採買', date: '2026-03-07', amount: 89000, payment: '信用卡', remarks: '' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 依據選擇日期過濾行程</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const filteredItems = computed(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return scheduleItems.value.filter(item =&gt; item.dayIdx === selectedDay.value);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 統計總金額</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const totalExpensesKrw = computed(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return expensesList.value.reduce((sum, item) =&gt; sum + Number(item.amount), 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 彈出視窗底層響應控制結構</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const modal = ref({ show: false, type: 'schedule', isEdit: false, targetId: null });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const form = ref({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>schedule: { category: '景點', name: '', time: '', ticket: '', note: '', transMode: 'walk', transTime: 10, flightNo: '', depAir: '', arrAir: '', depTime: '', arrTime: '' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>shopping: { name: '', image: '', checked: false },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>expenses: { category: '飲食', name: '', date: new Date().toISOString().split('T')[0], amount: 0, payment: '現金' }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 開啟表單控制</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const openAddModal = (type) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>modal.value = { show: true, type, isEdit: false, targetId: null };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 初始化表單</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>form.value.schedule = { category: '景點', name: '', time: '', ticket: '', note: '', transMode: 'walk', transTime: 15, flightNo: '', depAir: '', arrAir: '', depTime: '', arrTime: '' };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>form.value.shopping = { name: '', image: '', checked: false };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>form.value.expenses = { category: '飲食', name: '', date: new Date().toISOString().split('T')[0], amount: '', payment: '現金' };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const openEditModal = (item) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>modal.value = { show: true, type: 'schedule', isEdit: true, targetId: item.id };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>form.value.schedule = { ...item };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 儲存邏輯處理機制</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const saveForm = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const type = modal.value.type;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (type === 'schedule') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (modal.value.isEdit) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const idx = scheduleItems.value.findIndex(i =&gt; i.id === modal.value.targetId);</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>if(idx !== -1) scheduleItems.value[idx] = { ...form.value.schedule };</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>scheduleItems.value.push({</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>id: Date.now(),</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>dayIdx: selectedDay.value,</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>...form.value.schedule</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else if (type === 'shopping') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>shoppingList.value.push({ id: Date.now(), ...form.value.shopping });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else if (type === 'expenses') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>expensesList.value.push({ id: Date.now(), ...form.value.expenses });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>modal.value.show = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 安全刪除防呆機制</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const confirmDelete = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (confirm('確定要刪除這筆資料嗎？此動作無法復原。')) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (modal.value.type === 'schedule') {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>scheduleItems.value = scheduleItems.value.filter(i =&gt; i.id !== modal.value.targetId);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>modal.value.show = false;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const deleteShoppingItem = (id) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if(confirm('移除此購物清單？')) shoppingList.value = shoppingList.value.filter(i =&gt; i.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const deleteExpenseItem = (id) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if(confirm('移除此記帳明細？')) expensesList.value = expensesList.value.filter(i =&gt; i.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 手機相機照片模擬上傳</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const handleImageUpload = (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const file = e.target.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (file) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>reader.onload = (event) =&gt; { form.value.shopping.image = event.target.result; };</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>reader.readAsDataURL(file);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 模擬拖曳排序位移</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const moveItem = (index, direction) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const currentItems = [...filteredItems.value];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const targetIndex = index + direction;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (targetIndex &lt; 0 || targetIndex &gt;= currentItems.length) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 交換邏輯位置</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const temp = currentItems[index];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentItems[index] = currentItems[targetIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentItems[targetIndex] = temp;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 重新將當天結果覆蓋回全域資料庫</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const dayItems = scheduleItems.value.filter(item =&gt; item.dayIdx !== selectedDay.value);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scheduleItems.value = [...dayItems, ...currentItems];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Helper UI 配色與圖標轉換器函數群</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const getCategoryIcon = (cat) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const mapper = { '景點': 'fa-camera-retro', '住宿': 'fa-hotel', '美食': 'fa-utensils', '購物': 'fa-bag-shopping', '其他': 'fa-ellipsis' };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return 'fa-solid ' + (mapper[cat] || 'fa-location-dot');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const getCategoryBg = (cat) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const mapper = { '景點': 'bg-purple-50 text-purple-600', '住宿': 'bg-amber-50 text-amber-600', '美食': 'bg-orange-50 text-orange-600', '購物': 'bg-pink-50 text-pink-600', '其他': 'bg-gray-100 text-gray-600' };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return mapper[cat] || 'bg-blue-50 text-blue-600';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const getTransIcon = (mode) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const mapper = { 'walk': 'fa-solid fa-person-walking', 'car': 'fa-solid fa-car', 'transit': 'fa-solid fa-bus-simple' };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return mapper[mode] || 'fa-solid fa-person-walking';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const getExpenseClass = (cat) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const mapper = { '交通': 'bg-blue-100 text-blue-700', '飲食': 'bg-orange-100 text-orange-700', '住宿': 'bg-amber-100 text-amber-700', '門票': 'bg-purple-100 text-purple-700', '購物': 'bg-pink-100 text-pink-700', '其他': 'bg-gray-100 text-gray-700' };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return mapper[cat] || 'bg-gray-100 text-gray-700';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const formatMoney = (val) =&gt; new Intl.NumberFormat().format(val);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentTab, selectedDay, days, filteredItems, shoppingList, expensesList, totalExpensesKrw, exchange, modal, form,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>calcCurrency, openAddModal, openEditModal, saveForm, confirmDelete, deleteShoppingItem, deleteExpenseItem, handleImageUpload, moveItem,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>getCategoryIcon, getCategoryBg, getTransIcon, getExpenseClass, formatMoney</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).mount('#app');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
